@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHuella-Peru | Comparador y Metas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-top">
+      <a href="index.html" class="brand" aria-label="EcoHuella-Peru Inicio">
+        <span class="brand-mark" aria-hidden="true">EH</span>
+        <span>EcoHuella-Peru</span>
+      </a>
+
+      <nav aria-label="Cambiar perfil de usuario" class="segment-nav">
+        <ul>
+          <li><a href="index.html">Estudiantes</a></li>
+          <li><a href="comparador.html" aria-current="page">Comparador y metas</a></li>
+          <li><a href="accesible.html">Vista accesible</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="sub-header">
+      <div class="container sub-header-inner">
+        <nav aria-label="Secciones de esta pantalla" class="section-nav">
+          <ul>
+            <li><a href="#simulador">Alternativas</a></li>
+            <li><a href="#comparador">Comparar</a></li>
+            <li><a href="#mi-meta">Mi meta</a></li>
+            <li><a href="#contenido-principal">Perfil</a></li>
+          </ul>
+        </nav>
+
+        <div class="a11y-bar" role="group" aria-label="Ajustes de lectura">
+          <button type="button" id="btn-font-dec" class="a11y-btn" aria-label="Reducir texto">A-</button>
+          <button type="button" id="btn-font-inc" class="a11y-btn" aria-label="Aumentar texto">A+</button>
+          <button type="button" id="btn-contrast" class="a11y-btn" aria-pressed="false">Alto contraste</button>
+          <span class="user-pill">Perfil: Prof. Javier</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="hero-banner">
+      <span class="segment-badge">Segmento 2 · Docentes y administrativos (Uso escritorio)</span>
+      <h1>Prof. Javier, compara y elige tu meta ambiental</h1>
+      <p class="lead">Simula cuanto puedes reducir tu huella segun tu presupuesto y horarios, compara opciones y fija tus propias metas.</p>
+    </section>
+
+    <section id="simulador" class="panel" aria-labelledby="titulo-simulador">
+      <div class="panel-header">
+        <h2 id="titulo-simulador">Simulador segun tus condiciones</h2>
+        <span class="ai-tag">Sugerido por IA (Simulacion editable)</span>
+      </div>
+
+      <fieldset style="border:none; padding:0; margin:0 0 1rem;">
+        <legend style="font-weight:700; margin-bottom:0.45rem; color:var(--primary-secondary);">
+          Ajusta tus condiciones reales para recalcular el impacto:
+        </legend>
+        <div class="check-group">
+          <label class="check-pill">
+            <input type="checkbox" class="cond-check" value="presupuesto" checked> Presupuesto &lt;= S/ 150
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" class="cond-check" value="manana" checked> Horario manana
+          </label>
+          <label class="check-pill">
+            <input type="checkbox" class="cond-check" value="cercano" checked> Distrito cercano
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Bus + Caminata</h3>
+          <p><strong>Reduccion estimada: <span id="red-bus">-40% CO2</span></strong></p>
+          <div class="progress-track">
+            <div id="bar-bus" class="progress-fill" style="width: 40%;"></div>
+          </div>
+          <button type="button" class="btn-link" aria-expanded="false" data-toggle-target="calc-bus">
+            ¿Como se calculo?
+          </button>
+          <div id="calc-bus" class="disclosure-box" hidden>
+            <span id="calc-text-bus">Compara tu ruta habitual en auto particular frente al corredor troncal + 10 min de caminata.</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Auto compartido</h3>
+          <p><strong>Reduccion estimada: <span id="red-auto">-30% CO2</span></strong></p>
+          <div class="progress-track">
+            <div id="bar-auto" class="progress-fill" style="width: 30%;"></div>
+          </div>
+          <button type="button" class="btn-link" aria-expanded="false" data-toggle-target="calc-auto">
+            ¿Como se calculo?
+          </button>
+          <div id="calc-auto" class="disclosure-box" hidden>
+            <span id="calc-text-auto">Divide las emisiones del trayecto entre 3 integrantes de la comunidad universitaria.</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Bicicleta electrica</h3>
+          <p><strong>Reduccion estimada: <span id="red-ebike">-65% CO2</span></strong></p>
+          <div class="progress-track">
+            <div id="bar-ebike" class="progress-fill" style="width: 65%;"></div>
+          </div>
+          <button type="button" class="btn-link" aria-expanded="false" data-toggle-target="calc-ebike">
+            ¿Como se calculo?
+          </button>
+          <div id="calc-ebike" class="disclosure-box" hidden>
+            <span id="calc-text-ebike">Ideal para distancias de 4 a 8 km con menor esfuerzo fisico y cero congestion.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="comparador" class="panel" aria-labelledby="titulo-comparador">
+      <div class="panel-header">
+        <h2 id="titulo-comparador">Comparador de alternativas</h2>
+        <span id="alt-count" class="lead"></span>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: repeat(2, minmax(180px, 280px));">
+        <div class="field">
+          <label for="filter-tipo">Tipo de habito</label>
+          <select id="filter-tipo">
+            <option value="todos">Todos</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Consumo">Consumo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-ahorro">Ahorro mensual minimo (S/)</label>
+          <input id="filter-ahorro" type="number" value="40" min="0" max="500" step="10">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Elegir</th>
+              <th scope="col">Alternativa</th>
+              <th scope="col">Reduccion CO2</th>
+              <th scope="col">Ahorro/mes</th>
+              <th scope="col">Tiempo</th>
+              <th scope="col">Compatibilidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="alt-row selected-row" data-tipo="Transporte" data-ahorro="95">
+              <td>
+                <label>
+                  <input type="radio" name="alt-choice" data-label="Bus + Caminata (-18 kg CO2/mes)" checked>
+                  Elegir
+                </label>
+              </td>
+              <td><strong>Bus + Caminata</strong></td>
+              <td>-18 kg CO2</td>
+              <td>S/ 95</td>
+              <td>35 min</td>
+              <td><span class="status-badge status-ok">Alta</span></td>
+            </tr>
+            <tr class="alt-row" data-tipo="Transporte" data-ahorro="60">
+              <td>
+                <label>
+                  <input type="radio" name="alt-choice" data-label="Auto compartido (-12 kg CO2/mes)">
+                  Elegir
+                </label>
+              </td>
+              <td><strong>Auto compartido</strong></td>
+              <td>-12 kg CO2</td>
+              <td>S/ 60</td>
+              <td>25 min</td>
+              <td><span class="status-badge status-warn">Media</span></td>
+            </tr>
+            <tr class="alt-row" data-tipo="Consumo" data-ahorro="45">
+              <td>
+                <label>
+                  <input type="radio" name="alt-choice" data-label="Menu universitario sostenible (-10 kg CO2/mes)">
+                  Elegir
+                </label>
+              </td>
+              <td><strong>Menu universitario sostenible</strong></td>
+              <td>-10 kg CO2</td>
+              <td>S/ 45</td>
+              <td>0 min extra</td>
+              <td><span class="status-badge status-ok">Alta</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mi-meta" class="panel" aria-labelledby="titulo-meta">
+      <div class="panel-header">
+        <h2 id="titulo-meta">Mi meta personal seleccionada</h2>
+        <span class="status-badge status-ok">Avance mensual: 65%</span>
+      </div>
+
+      <p id="selected-goal-title" style="font-weight:700; margin-bottom:0.5rem;">
+        Meta elegida: Bus + Caminata (-18 kg CO2/mes)
+      </p>
+      <div class="progress-track" aria-label="Avance mensual 65%">
+        <div class="progress-fill" style="width: 65%;"></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="btn-set-goal" class="btn btn-primary">
+          Fijar como mi meta
+        </button>
+      </div>
+
+      <div id="goal-feedback" class="feedback-live" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      EcoHuella-Peru · Plataforma Universitaria de Sostenibilidad (Simulacion HCI) ·
+      <a href="index.html">Estudiantes</a> |
+      <a href="comparador.html">Comparador y metas</a> |
+      <a href="accesible.html">Vista accesible</a>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
